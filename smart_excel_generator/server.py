@@ -54,18 +54,15 @@ from visualization.charts import (
 
 DB_PATH = (
     Path("/tmp/generator_settings.db")
-    if os.environ.get("VERCEL")
     if (os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"))
     else APP_ROOT / "data" / "generator_settings.db"
 )
 STATIC_DIR = APP_ROOT / "static"
 
 app = FastAPI(title="Smart Excel Temperature & Humidity Data Generator")
-app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 if STATIC_DIR.exists():
     app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
-store = SQLiteSettingsStore(DB_PATH)
 try:
     store = SQLiteSettingsStore(DB_PATH)
 except OSError:
